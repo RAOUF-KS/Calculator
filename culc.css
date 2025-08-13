@@ -1,0 +1,172 @@
+* {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0000005d;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .calculator {
+      background: var(--bg);
+      padding: 50px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      width: 400px;
+      color: var(--text);
+      position: relative;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      font-size: 2em;
+      text-align: right;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--display-bg);
+      color: var(--text);
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      cursor: pointer;
+      transition: background 0.3s;
+        box-shadow: -5px -5px 10px var(--btn-shadow);
+    }
+
+        button:active{
+          transform: scale(0.95);
+        }
+
+
+    button:hover {
+      background: var(--btn-hover);
+    }
+
+    .num{
+      color: var(--btn-number);
+    }
+
+    .operator {
+      background: var(--operator-bg);
+    }
+
+    .operator:hover {
+      background: var(--operator-hover);
+    }
+
+    .equal {
+      background: var(--equal-bg);
+    }
+
+    .equal:hover {
+      background: var(--equal-hover);
+    }
+
+    .clear {
+      background: var(--clear-bg);
+    }
+
+    .clear:hover {
+      background: var(--clear-hover);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 10px;
+      right: 170px;
+    }
+
+    .theme-toggle img {
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+    }
+
+    /* Light Mode */
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --display-bg: #f0f0f0;
+      --btn-bg: #e0e0e0;
+      --btn-text: #000000;
+      --btn-hover: #d0d0d0;
+      --operator-bg: #ff6600;
+      --operator-hover: #ff7b23;
+      --equal-bg: #04836e;
+      --equal-hover: #218877;
+      --clear-bg: #e4041a;
+      --clear-hover: #f32439;
+    --btn-shadow:#0000003f;
+      --mode:#bdbdbd;
+
+
+    }
+
+    /* Dark Mode */
+    body.dark {
+      --bg: #000000;
+      --text: #ffffff;
+      --display-bg: #222;
+      --btn-bg: #333;
+       --btn-shadow:#796c6c3f;
+      --btn-number: #04d1d8;
+      --btn-text: #ffffff;
+      --btn-hover: #444;
+      --operator-bg: #ff5100;
+      --operator-hover: #ff5e00;
+      --equal-bg: #058324;
+      --equal-hover: #05ac2c;
+      --clear-bg: #ff0000;
+      --clear-hover: #ff1302f1;
+                --mode:#0a2131;
+
+    }
+
+    @media  (max-width:393px) {
+
+        body{
+                height: 95vh;
+          background-color: var( --mode);
+
+        }
+
+        
+    .calculator {
+      background: var(--bg);
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      width: 300px;
+      color: var(--text);
+      position: relative;
+    }
+
+    
+    .theme-toggle {
+      position: absolute;
+      top: 10px;
+      right: -40px;
+    }
+
+        
+        
+    }

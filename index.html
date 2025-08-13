@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="culc.css">
+  <title>Calculator </title>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="theme-toggle">
+      <img id="themeIcon" src="https://img.icons8.com/ios-filled/50/000000/crescent-moon.png" alt="Toggle Dark Mode" />
+    </div>
+    <input type="text" id="display" disabled />
+    <div class="buttons">
+      <button class="num" onclick="append('7')">7</button>
+      <button class="num" onclick="append('8')">8</button >
+      <button class="num" onclick="append('9')">9</button >
+      <button class="operator" onclick="append('/')">÷</button >
+
+      <button class="num" onclick="append('4')">4</button >
+      <button class="num" onclick="append('5')">5</button >
+      <button class="num" onclick="append('6')">6</button >
+      <button  class="operator" onclick="append('*')">×</button>
+
+      <button class="num" onclick="append('1')">1</button >
+      <button class="num" onclick="append('2')">2</button >
+      <button class="num" onclick="append('3')">3</button >
+      <button  class="operator" onclick="append('-')">−</button >
+
+      <button class="num" onclick="append('0')">0</button >
+      <button class="num" onclick="append('.')">.</button >
+      <button  class="equal" onclick="calculate()">=</button >
+      <button  class="operator" onclick="append('+')">+</button >
+
+      <button class="clear" onclick="clearDisplay()" style="grid-column: span 4">C</button class="num">
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Toggle dark mode using moon icon
+    themeIcon.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+
+      // Optional: Swap icon if you want a sun icon for light mode
+      const isDark = document.body.classList.contains('dark');
+      themeIcon.src = isDark
+        ? 'https://img.icons8.com/ios-glyphs/30/ffffff/sun--v1.png'
+        : 'https://img.icons8.com/ios-filled/50/000000/crescent-moon.png';
+    });
+
+    function append(value) {
+      display.value += value;
+    }
+
+    function calculate() {
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function clearDisplay() {
+      display.value = "";
+    }
+
+    // Keyboard support
+    document.addEventListener('keydown', (e) => {
+      if ((e.key >= '0' && e.key <= '9') || ['+', '-', '*', '/', '.'].includes(e.key)) {
+        append(e.key);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        calculate();
+      } else if (e.key === 'Backspace') {
+        display.value = display.value.slice(0, -1);
+      } else if (e.key === 'Escape') {
+        clearDisplay();
+      }
+    });
+  </script>
+</body>
+</html>
